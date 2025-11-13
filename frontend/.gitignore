@@ -1,0 +1,75 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Node / build
+node_modules/
+dist/
+dist-ssr/
+build/
+out/
+.release/
+*.local
+
+# Vite / bundler caches
+.vite/
+node_modules/.vite/
+.cache/
+.parcel-cache/
+.cache-loader/
+
+# Environment files (do not commit secrets)
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Test coverage and reports
+coverage/
+coverage/*
+jest-cache/
+.nyc_output/
+
+# Storybook
+.storybook-static/
+
+# Cypress
+cypress/screenshots/
+cypress/videos/
+cypress/reports/
+
+# Misc
+*.pem
+*.key
+*.crt
+*.log.*
+*.tgz
+*.zip
+.history
+
+# Parcel / pnp
+/.pnp
+.pnp.js
+
+# Lockfiles - uncomment if you want to ignore (usually you should commit these)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
