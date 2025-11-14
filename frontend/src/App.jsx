@@ -8,7 +8,6 @@ import VendorDashboard from "./pages/Dashboards/VendorDashboard";
 import CustomerDashboard from "./pages/Dashboards/CustomerDashboard";
 import ShowListings from "./pages/ShowListings";
 import { SocketContext } from "./context/SocketContext";
-import ChildComponent from "./ChildComponent";
 import { socket } from "./socket";
 import ChatInterface from "./pages/ChatInterface";
 
