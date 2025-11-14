@@ -24,6 +24,7 @@ app.use(
     origin: function (origin, callback) {
       // allow requests with no origin (like Postman or server-to-server)
       if (!origin) return callback(null, true);
+      console.log(origin);
       if (allowedOrigins.indexOf(origin) === -1) {
         const msg = `The CORS policy for this site does not allow access from the specified Origin.`;
         return callback(new Error(msg), false);
