@@ -31,7 +31,7 @@ const loginController = async (req, res) => {
     );
     res.cookie("authCookie", token, {
       maxAge: 3600000,
-      httpOnly: false,
+      httpOnly: true,
       path: "/",
     });
 
