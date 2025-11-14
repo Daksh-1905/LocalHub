@@ -4,7 +4,7 @@ const tokenVerification = async (req, res, next) => {
   try {
     const token = req.cookies && req.cookies.authCookie;
     if (!token) {
-      res.status(401).json({ success: false, message: "Unauthenticated" });
+      return res.status(401).json({ success: false, message: "Unauthenticated" });
     }
     let decoded;
     try {
@@ -18,14 +18,14 @@ const tokenVerification = async (req, res, next) => {
     next();
   } catch (error) {
     console.log(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    return res.status(500).json({ message: "Internal Server Error" });
   }
 };
 
 const roleVerification = async (req, res, next) => {
   try {
     if (req.user.role === "customer") {
-      res
+      return res
         .status(401)
         .json({
           success: false,
@@ -35,7 +35,7 @@ const roleVerification = async (req, res, next) => {
     next();
   } catch (error) {
     console.log(error);
-    res.status(500).json({ message: "Internal Server Error" });
+    return res.status(500).json({ message: "Internal Server Error" });
   }
 };
 
