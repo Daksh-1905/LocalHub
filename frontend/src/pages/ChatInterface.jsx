@@ -20,6 +20,36 @@ const ChatInterface = () => {
   const socket = useSocket();
 
   useEffect(() => {
+    const getSingleChat = async () => {
+      try {
+        if (!chat) {
+          const response = await fetch(
+            `${
+              import.meta.env.VITE_BACKEND_SERVER_LOCAL
+            }/api/chat?recipientId=${recipientId}&recipientFirstName=${recipientFirstName}&recipientLastName=${recipientLastName}`,
+            {
+              method: "GET",
+              credentials: "include",
+              headers: {
+                "Content-Type": "application/json",
+              },
+            }
+          );
+          if (!response.ok) {
+            return;
+          }
+          let data = await response.json();
+          setMessages(data.chat.messages);
+        }
+      } catch (error) {
+        console.error(error);
+        return;
+      }
+    };
+    getSingleChat();
+  }, []);
+
+  useEffect(() => {
     // Listen for events from the server
 
     const messageListener = (message) => {
@@ -61,7 +91,7 @@ const ChatInterface = () => {
         recipientLastName,
       };
       try {
-        await fetch(`${import.meta.env.VITE_BACKEND_SERVER}/api/chats`, {
+        await fetch(`${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/chats`, {
           method: "POST",
           credentials: "include",
           headers: {

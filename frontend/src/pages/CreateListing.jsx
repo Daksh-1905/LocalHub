@@ -18,7 +18,7 @@ const CreateListing = () => {
     const payload = { title, description, price, coordinates, unitsSold };
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_BACKEND_SERVER}/api/listings${
+        `${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/listings${
           ele ? `?_id=${ele._id}` : ""
         }`,
         {

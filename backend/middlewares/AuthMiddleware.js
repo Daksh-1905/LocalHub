@@ -4,7 +4,9 @@ const tokenVerification = async (req, res, next) => {
   try {
     const token = req.cookies && req.cookies.authCookie;
     if (!token) {
-      return res.status(401).json({ success: false, message: "Unauthenticated" });
+      return res
+        .status(401)
+        .json({ success: false, message: "Unauthenticated" });
     }
     let decoded;
     try {
@@ -25,12 +27,10 @@ const tokenVerification = async (req, res, next) => {
 const roleVerification = async (req, res, next) => {
   try {
     if (req.user.role === "customer") {
-      return res
-        .status(401)
-        .json({
-          success: false,
-          message: "Unauthorized, customer access denied",
-        });
+      return res.status(401).json({
+        success: false,
+        message: "Unauthorized, customer access denied",
+      });
     }
     next();
   } catch (error) {

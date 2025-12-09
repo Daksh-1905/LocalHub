@@ -17,7 +17,7 @@ const VendorDashboard = () => {
 
   const handleLogout = async () => {
     try {
-      await fetch(`${import.meta.env.VITE_BACKEND_SERVER}/api/logout`, {
+      await fetch(`${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/logout`, {
         method: "POST",
         credentials: "include",
         headers: {
@@ -35,7 +35,9 @@ const VendorDashboard = () => {
     try {
       // console.log(typeof ele._id);
       const response = await fetch(
-        `${import.meta.env.VITE_BACKEND_SERVER}/api/listings?_id=${ele._id}`,
+        `${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/listings?_id=${
+          ele._id
+        }`,
         {
           method: "DELETE",
           credentials: "include",
@@ -63,7 +65,9 @@ const VendorDashboard = () => {
     }
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_BACKEND_SERVER}/api/listings?_id=${ele._id}`,
+        `${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/listings?_id=${
+          ele._id
+        }`,
         {
           method: "PUT",
           credentials: "include",
@@ -100,7 +104,7 @@ const VendorDashboard = () => {
     const getListingsByID = async () => {
       try {
         const response = await fetch(
-          `${import.meta.env.VITE_BACKEND_SERVER}/api/listings`,
+          `${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/listings`,
           {
             method: "GET",
             credentials: "include",
@@ -132,7 +136,7 @@ const VendorDashboard = () => {
     const getAllChats = async () => {
       try {
         const response = await fetch(
-          `${import.meta.env.VITE_BACKEND_SERVER}/api/chats`,
+          `${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/chats`,
           {
             method: "GET",
             credentials: "include",
@@ -157,7 +161,7 @@ const VendorDashboard = () => {
     //   const payload = { socket };
     //   try {
     //     await fetch(
-    //       `${import.meta.env.VITE_BACKEND_SERVER}/api/mapConnection`,
+    //       `${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/mapConnection`,
     //       {
     //         method: "POST",
     //         credentials: "include",
@@ -377,7 +381,6 @@ const VendorDashboard = () => {
                         onClick={() => {
                           setIncrement(false);
                           const payload = {
-                            ...ele,
                             unitsSold: ele.unitsSold - 1,
                           };
                           handleIncrementDecrementListing(ele, payload);
@@ -392,7 +395,6 @@ const VendorDashboard = () => {
                         onClick={() => {
                           setIncrement(true);
                           const payload = {
-                            ...ele,
                             unitsSold: ele.unitsSold + 1,
                           };
                           handleIncrementDecrementListing(ele, payload);

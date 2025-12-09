@@ -16,7 +16,7 @@ const listingSchema = new mongoose.Schema(
     },
     vendor: {
       _id: {
-        type: mongoose.Schema.Types.ObjectId,
+        type: String,
         required: true,
       },
       firstName: {

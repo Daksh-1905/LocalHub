@@ -12,7 +12,7 @@ const Login = () => {
     const payload = { email, password };
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_BACKEND_SERVER}/api/login`,
+        `${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/login`,
         {
           method: "POST",
           credentials: "include",

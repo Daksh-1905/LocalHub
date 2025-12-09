@@ -32,6 +32,31 @@ const getAllChats = async (req, res) => {
   }
 };
 
+const getSingleChat = async (req, res) => {
+  try {
+    const chat = await Chat.findOne({
+      from: {
+        _id: req.user._id,
+        firstName: req.user.firstName,
+        lastName: req.user.lastName,
+      },
+      to: {
+        _id: req.query.recipientId,
+        firstName: req.query.recipientFirstName,
+        lastName: req.query.recipientLastName,
+      },
+    });
+
+    return res.status(200).json({
+      message: "Chats retrieved Successfully",
+      chat: chat,
+    });
+  } catch (error) {
+    console.log(error);
+    return res.status(500).json({ message: "Internal Server Error" });
+  }
+};
+
 const createOrUpdateChat = async (req, res) => {
   try {
     const {
@@ -87,4 +112,9 @@ const mapConnection = async (req, res) => {
   }
 };
 
-module.exports = { getAllChats, createOrUpdateChat, mapConnection };
+module.exports = {
+  getAllChats,
+  createOrUpdateChat,
+  mapConnection,
+  getSingleChat,
+};

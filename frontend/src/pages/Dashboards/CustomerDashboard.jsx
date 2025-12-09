@@ -16,7 +16,7 @@ const CustomerDashboard = () => {
   const handleGetAllListings = async () => {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_BACKEND_SERVER}/api/getAllListings`,
+        `${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/getAllListings`,
         {
           method: "GET",
           credentials: "include",
@@ -39,7 +39,7 @@ const CustomerDashboard = () => {
   const handleGetNearbyListings = async () => {
     try {
       const response = await fetch(
-        `${import.meta.env.VITE_BACKEND_SERVER}/api/getAllListings/nearby?lng=${
+        `${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/getAllListings/nearby?lng=${
           coordinates[0]
         }&lat=${coordinates[1]}&radius=${radius}`,
         {
@@ -67,7 +67,7 @@ const CustomerDashboard = () => {
 
   const handleLogout = async () => {
     try {
-      await fetch(`${import.meta.env.VITE_BACKEND_SERVER}/api/logout`, {
+      await fetch(`${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/logout`, {
         method: "POST",
         credentials: "include",
         headers: {
@@ -99,7 +99,7 @@ const CustomerDashboard = () => {
     const getAllChats = async () => {
       try {
         const response = await fetch(
-          `${import.meta.env.VITE_BACKEND_SERVER}/api/chats`,
+          `${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/chats`,
           {
             method: "GET",
             credentials: "include",
@@ -125,7 +125,7 @@ const CustomerDashboard = () => {
     //   const payload = { socket };
     //   try {
     //     await fetch(
-    //       `${import.meta.env.VITE_BACKEND_SERVER}/api/mapConnection`,
+    //       `${import.meta.env.VITE_BACKEND_SERVER_LOCAL}/api/mapConnection`,
     //       {
     //         method: "POST",
     //         credentials: "include",

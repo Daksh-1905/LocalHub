@@ -4,7 +4,7 @@ const chatSchema = new mongoose.Schema(
   {
     from: {
       _id: {
-        type: mongoose.Schema.Types.ObjectId,
+        type: String,
         required: true,
       },
       firstName: {
@@ -17,7 +17,7 @@ const chatSchema = new mongoose.Schema(
     },
     to: {
       _id: {
-        type: mongoose.Schema.Types.ObjectId,
+        type: String,
         required: true,
       },
       firstName: {
